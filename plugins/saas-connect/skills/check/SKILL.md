@@ -38,7 +38,14 @@ Run the checks, then report each as **ok**, **wrong** (with what was seen) or **
 7. **Webhooks:** a POST without a valid signature to the manifest's `webhooks` URL answers
    400 (the template's `bad signature`). 503 means `KIT_EVENTS_SECRET` is not set; 2xx or 404
    is wrong.
-8. **Environment:** on Vercel (`vercel env ls`), production has `KIT_ISSUER`,
+8. **Conformance:** the service's CI runs the kit's conformance test (`kittest.Run` in Go,
+   `@vanami/accounts/conformance` in TS) and the last run passed. Read every reason in
+   `Without`/`without` against the code: "it has no API keys" is wrong if it has. No test at
+   all is **wrong**: nobody knows whether a deleted organisation's data goes.
+9. **The kit's view:** ask a person on the Vanami staff list what
+   `https://accounts.vanami.com/admin/services/<product>` says: open, the last check passed,
+   no events waiting or given up on.
+10. **Environment:** on Vercel (`vercel env ls`), production has `KIT_ISSUER`,
    `KIT_CLIENT_ID=<product>`, `KIT_EVENTS_SECRET`, `DATABASE_URL` and `APP_URL`. Check names
    only, never values.
 
