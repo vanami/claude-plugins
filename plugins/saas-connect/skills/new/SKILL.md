@@ -80,7 +80,7 @@ Ask in one message, with a proposal for each, and wait for the answers:
    role names from the kit's catalogue (`lib/catalogue.ts`, doc 07 D-450). Set the title in
    `app/layout.tsx` and the texts.
 3. Leave the example feature (`item`) for now. It proves the plan and permission checks
-   until the service's own feature replaces it in step 9.
+   until the service's own feature replaces it in step 10.
 4. Check: `npm run typecheck && npm test`.
 5. With a yes, create the private repo and push:
    `gh repo create hallsten/<product> --private --source . --push`.
@@ -104,7 +104,8 @@ release. The kit context is in `saas-kit/deploy/README.md`.
      /accounts products save <product> --expect 0 --by <who> --note "new service" < kit/product.yaml
    kubectl --context <kit context> -n accounts exec deploy/accounts -- /accounts products list
    ```
-   Every replica serves it at once: the list shows `<product>` at version 1.
+   Every replica serves it at once: the list shows `<product>` at version 1. Only Vanami
+   staff can sign in to it until step 7 has opened it.
 
 ## 4. Stripe
 
@@ -148,7 +149,22 @@ as the payment gateway in HQ24.
    a yes. Vercel issues the certificate once DNS resolves.
 4. Deploy (`git push`, or `vercel --prod`), and wait for the build.
 
-## 7. Check the chain
+## 7. Open it
+
+The kit opens a new service to customers when the running one has passed a check of how it
+takes the kit's events. A person on the Vanami staff list does this; you cannot.
+
+1. The service's CI runs the kit's conformance test (`e2e/run.sh` in the template;
+   `kittest.Run` in a Go service) and it passes, with no check left out unless its reason
+   holds. It is what proves that a deleted organisation's data goes.
+2. Ask the user to open `https://accounts.vanami.com/admin/services/<product>` and press
+   *Check now*. A failure says what is wrong: usually `KIT_EVENTS_SECRET`, or an SDK before 0.6.
+3. The page no longer says *Not open yet*.
+
+A service that takes no events is opened there with a reason. Do not suggest it for one that
+stores anything about an organisation.
+
+## 8. Check the chain
 
 Run `/saas-connect:check <product>`, or the same checks by hand:
 
@@ -159,17 +175,23 @@ Run `/saas-connect:check <product>`, or the same checks by hand:
 - An upgrade opens Stripe Checkout with the right price. In Stripe test mode use
   `4242 4242 4242 4242`. Back in the service, the plan changes within seconds, and
   *Manage billing* opens the kit's billing page for this service.
-- The kit's webhook reached the service: the service's log shows `account.created` applied.
+- The kit's webhook reached the service: its page under `/admin/services` shows the last event
+  taken, and none waiting.
 
 Report each check as passed or failed, with what was seen.
 
-## 8. Update the README of the service
+## 9. Update the README of the service
 
 Replace the template's README with the service's own: what it does, the plans, how to run it
 locally, the environment variables, and that the kit's SDKs are npm dependencies that
 Dependabot updates.
 
-## 9. Next: the service's own feature
+## 10. Next: the service's own feature
 
 Offer to replace the example feature (`item`) with the first real one, keeping the two checks
 on every write: the plan (`require` → 402) and the permission (`requirePermission` → 403).
+
+Every new table of customer data goes into `deleteData` in `lib/events.ts`, and work done
+without a signed-in person (API keys, jobs) stops while `kit_account.suspended` is set. The
+conformance test in `e2e/kit.e2e.ts` proves both: seed and count the new tables there, and
+take `stops-while-turned-off` out of `without` once something runs by itself.
