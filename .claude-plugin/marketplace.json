@@ -28,6 +28,13 @@
       "description": "Connect Claude Code to Vanami Invoice at invoice.vanami.com: send e-invoices, remind customers of what is overdue, and pay suppliers with a payment file for the bank.",
       "category": "productivity",
       "homepage": "https://invoice.vanami.com"
+    },
+    {
+      "name": "stepflag",
+      "source": "./plugins/stepflag",
+      "description": "Connect Claude Code to StepFlag at stepflag.com and work from a board: you add wishes as cards, Claude reviews them and builds only the ones you approve.",
+      "category": "productivity",
+      "homepage": "https://stepflag.com/docs/mcp/claude-code-board"
     }
   ]
 }
