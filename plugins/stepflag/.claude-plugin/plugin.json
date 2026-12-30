@@ -1,0 +1,9 @@
+{
+  "name": "stepflag",
+  "version": "1.0.0",
+  "description": "Connect Claude Code to StepFlag (stepflag.com) and work from a board: you add wishes as cards, Claude reviews them against your code and builds only the ones you approve.",
+  "author": { "name": "Vanami", "url": "https://vanami.com" },
+  "homepage": "https://stepflag.com/docs/mcp/claude-code-board",
+  "keywords": ["stepflag", "tasks", "kanban", "project-management", "workflow", "mcp"],
+  "mcpServers": "./.mcp.json"
+}

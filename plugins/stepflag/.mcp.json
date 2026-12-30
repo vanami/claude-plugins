@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stepflag": {
+      "type": "http",
+      "url": "https://api.stepflag.com/mcp?toolsets=core,setup,views"
+    }
+  }
+}
