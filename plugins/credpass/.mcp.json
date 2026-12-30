@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "credpass": {
+      "type": "http",
+      "url": "https://portal.credpass.eu/mcp"
+    }
+  }
+}

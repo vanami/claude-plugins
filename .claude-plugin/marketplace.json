@@ -35,6 +35,13 @@
       "description": "Connect Claude Code to StepFlag at stepflag.com and work from a board: you add wishes as cards, Claude reviews them and builds only the ones you approve.",
       "category": "productivity",
       "homepage": "https://stepflag.com/docs/mcp/claude-code-board"
+    },
+    {
+      "name": "credpass",
+      "source": "./plugins/credpass",
+      "description": "Add CredPass login and signing to your service: Claude sets up the organisation, domain and certificate in the CredPass portal and writes the integration. Approve with the CredPass app, no API keys.",
+      "category": "security",
+      "homepage": "https://credpass.eu/developers"
     }
   ]
 }
