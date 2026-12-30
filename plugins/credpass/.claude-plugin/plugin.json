@@ -1,0 +1,21 @@
+{
+  "name": "credpass",
+  "version": "1.0.0",
+  "description": "Add CredPass login and signing to your service: Claude creates the organisation, verifies your domain, gets your certificate through the CredPass portal and writes the integration. You approve the connection with the CredPass app.",
+  "author": {
+    "name": "Vanami",
+    "url": "https://vanami.com"
+  },
+  "homepage": "https://credpass.eu/developers",
+  "keywords": [
+    "credpass",
+    "eid",
+    "login",
+    "signing",
+    "bankid",
+    "identity",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://credpass.eu/privacy"
+}
