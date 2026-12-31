@@ -374,6 +374,29 @@ What both servers do: `POST /login/start` starts an order and keeps it server-si
 
 Environment: `CREDPASS_API`, `CREDPASS_CERT`, `CREDPASS_KEY`, `CREDPASS_RP_ID`, `CREDPASS_JWKS`, `CREDPASS_APP` (`https://app.credpass.eu`), `PUBLIC_URL` (`https://login.example.com`).
 
+### 7.0 React, Next.js and Express: install the finished components
+
+**On these stacks, install this code instead of writing your own.** It is the official button, dialog, server and evidence check, MIT licensed, and shown at https://credpass.eu/developers/components/. It is copied into the repository, so you can edit it.
+
+| Stack | Command |
+|---|---|
+| Next.js (App Router) | `npx shadcn@latest add https://credpass.eu/r/nextjs.json` |
+| Express | `npx shadcn@latest add https://credpass.eu/r/express.json` |
+| Another Node.js framework | `npx shadcn@latest add https://credpass.eu/r/server.json`, then three routes around `createCredPass` |
+| React page, server elsewhere | `npx shadcn@latest add https://credpass.eu/r/login.json` |
+| Only the button | `npx shadcn@latest add https://credpass.eu/r/button.json` |
+
+The React components need Tailwind CSS 4 and a shadcn theme. Without `components.json`, run `npx shadcn@latest init` first, or fetch the JSON and write each entry of `files` to its `target`: that needs no shadcn.
+
+1. **Environment:** `CREDPASS_CERT` and `CREDPASS_KEY` (a file path or the PEM itself), `CREDPASS_RP_ID`, `PUBLIC_URL` (the site's origin). For the test environment also `CREDPASS_API`, `CREDPASS_JWKS` and `CREDPASS_APP` (section 2).
+2. **Sign-in:** edit `onComplete` in `app/api/credpass/[action]/route.ts` (Express: the option of `credpassRouter`). It gets the verified `user`: find or create the account by `user.subject` and start the app's own session. Until you do, the page says "signed in" but no session exists.
+3. **Page:** `<CredPassLoginButton onComplete={() => window.location.assign('/account')} />` from `components/credpass/credpass-login`. `lang` is `en` or `sv`.
+4. **Signing:** return the text from `signText(reference)` on the server, after checking that this user may sign it, and use `<CredPassLoginButton type="sign" reference="…" />`. Archive `evidence` in `onComplete`.
+5. **User's IP:** check `clientIp` in the route against the proxy in front of the app (Express: `trust proxy`).
+6. **Several instances or serverless:** pass a shared `store` with encrypted entries. The default is one process's memory.
+
+It needs the Node.js runtime, not edge. Follow the name and logo rules on the components page. For Python, Go and others, use the servers below.
+
 ### 7.1 Node / TypeScript (Express)
 
 `npm i express cookie-parser qrcode` (`@types/*` for TS). It reuses `call`, `keysFrom` and `verifyCompletion` from the guide's `credpass.ts`, plus `qrData` from section 5.
